@@ -16,4 +16,4 @@ One possible way of addressing this and getting a working image-service running 
 8. Login and navigate to /admin (I had to remove the invalid ticket from the URL)
 9. Run Tools --> re-index all images (fixes null pointers)
  
-
+(I've left parts of the above a bit vague as this is publicly accessible information.)
