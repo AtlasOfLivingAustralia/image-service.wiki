@@ -16,7 +16,7 @@ One possible way of addressing this and getting a working image-service running 
 
 5. Modify the external configuration file to point to the remote database, note the dataSource.url will be jdbc:postgresql://localhost:5432/images, if you are tunneling, as the command you used in step 3 will have mapped this value to the actual database url and port. You will have to check the configuration on the remote host for the username and password. The database contains data about the images including their unique ids.
 
-6. Update the external configuration file to point at the images by modifying imageservice.apache.root to equal remote host url + '/store/'.
+6. Modify the external configuration file to point at the images by modifying imageservice.apache.root to equal remote host url + '/store/'.
 
 7. Run the local image-service in your IDE, you will get null pointers on the first page.
 
