@@ -5,6 +5,7 @@ Image service 1.1 uses Flyway for database migration.  However, due to differenc
 ## DB objects owner
 Image Service 1.1 removes the reliance on the database user being a PostgreSQL superuser. When upgrading using the `ala-install` ansible playbook, you may find that some database objects are owned by the postgres superuser role. To ensure that all database objects belong to the correct user, run the following just prior to upgrading:
 
+```
 sudo -u postgres -s
 export IMAGES_USER=images
 psql -c "ALTER DATABASE images OWNER TO $IMAGES_USER"
@@ -13,3 +14,4 @@ for tbl in `psql -qAt -c "select sequence_name from information_schema.sequences
 for tbl in `psql -qAt -c "select table_name from information_schema.views where table_schema = 'public';" images` ; do  psql -c "alter view \"$tbl\" owner to $IMAGES_USER" images ; done
 psql -c "alter function if exists "export_images" owner to $IMAGES_USER;" images
 psql -c "alter function if exists "export_index" owner to $IMAGES_USER;" images
+```
