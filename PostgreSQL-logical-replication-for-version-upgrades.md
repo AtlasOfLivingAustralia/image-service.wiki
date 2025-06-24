@@ -3,9 +3,9 @@
 Upgrading PostgreSQL can require a lot of downtime as the database is dumped, copied and restored from the old server to the new. In this document we'll investigate using pg's built in logical replication to perform an upgrade and server migration at once. This feature allows you to continuously replicate data changes from the current database to the new one, enabling a seamless cut over once the new database is fully synchronised.
 
 Most of the information in this doc was taken from the following blog posts:
-[1] https://knock.app/blog/zero-downtime-postgres-upgrades
-[1 HN discussion] https://news.ycombinator.com/item?id=38616181
-[2] https://www.cybertec-postgresql.com/en/upgrading-postgres-major-versions-using-logical-replication/
+1. https://knock.app/blog/zero-downtime-postgres-upgrades
+2. https://news.ycombinator.com/item?id=38616181
+3. https://www.cybertec-postgresql.com/en/upgrading-postgres-major-versions-using-logical-replication/
 
 
 ### Key Concepts
