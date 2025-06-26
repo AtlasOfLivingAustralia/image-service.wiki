@@ -48,31 +48,33 @@ Before performing the upgrade we need to :
 2.  **Identify tables without a primary key:**
     Identify any tables missing a primary key with the following SQL query.
 
-```sql
-SELECT format('%I.%I', nspname, relname) AS tbl
-FROM pg_class AS c
-    JOIN pg_namespace AS n ON c.relnamespace = n.oid
-WHERE c.relkind = 'r'
-  AND NOT n.nspname LIKE ANY (ARRAY[E'pg\_%', 'information_schema'])
-  AND NOT EXISTS (SELECT FROM pg_index AS i
-                  WHERE i.indrelid = c.oid
-                    AND i.indisunique AND i.indisvalid
-                    AND i.indisready AND i.indislive)
-ORDER BY 1;
-```
+    ```sql
+    SELECT format('%I.%I', nspname, relname) AS tbl
+    FROM pg_class AS c
+        JOIN pg_namespace AS n ON c.relnamespace = n.oid
+    WHERE c.relkind = 'r'
+      AND NOT n.nspname LIKE ANY (ARRAY[E'pg\_%', 'information_schema'])
+      AND NOT EXISTS (SELECT FROM pg_index AS i
+                      WHERE i.indrelid = c.oid
+                        AND i.indisunique AND i.indisvalid
+                        AND i.indisready AND i.indislive)
+    ORDER BY 1;
+    ```
 
-    For any relations found in this query, enable some sort of replica identity.
+    For any relations identified by this query, enable some sort of replica identity.
 
     If the table already has a unique constraint, use that:
-```sql
-ALTER TABLE some_bigger_table REPLICA IDENTITY USING INDEX unique_idx ;
-```
-   If the table is small, use the full row for replica identity:
-```sql
-ALTER TABLE some_table_with_no_updates_deletes REPLICA IDENTITY FULL ;
-```
 
-   If the table is large, then consider adding a primary key or unique constraint.  The default replica identity in postgres will automatically use a primary key, so a primary key should be preferred.
+    ```sql
+    ALTER TABLE some_bigger_table REPLICA IDENTITY USING INDEX unique_idx ;
+    ```
+
+   If the table is small, use the full row for replica identity:
+    ```sql
+    ALTER TABLE some_table_with_no_updates_deletes REPLICA IDENTITY FULL ;
+    ```
+
+   If the table is large, then consider adding a primary key or unique constraint.  The default replica identity in PostgreSQL will automatically use a primary key, so a primary key should be preferred.
 
 3.  **Create a Replication User:**
     Create a dedicated user with the `REPLICATION` privilege. This user will be used by the subscriber to connect to the publisher.
