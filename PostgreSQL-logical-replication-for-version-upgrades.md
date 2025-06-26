@@ -39,6 +39,7 @@ Before performing the upgrade we need to :
       * A server restart is required for these changes to take effect. This is the **only restart** required on the source server and can be scheduled during a maintenance window before the main migration process begins.
 
     ```ini
+    listen = "*" # if required for network access
     # postgresql.conf on the old PostgreSQL server
     wal_level = logical
     max_replication_slots = 10
