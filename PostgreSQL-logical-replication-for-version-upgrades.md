@@ -135,6 +135,13 @@ Before performing the upgrade we need to :
     ```
 
 2.  **Monitor the Replication Status:**
+    
+    First ensure there are no errors by observing the PostgreSQL logs on both servers:
+    
+    ```bash
+    tail -f /var/log/postgresql/postgresql-<ver>-main.log
+    ```
+
     You can monitor the progress of the initial data copy and the ongoing replication status using the following queries:
 
       * **On the Subscriber:**
@@ -148,6 +155,13 @@ Before performing the upgrade we need to :
 
         SELECT * FROM pg_stat_subscription;
         ```
+
+      This will list the status of each table:
+      - *i*: Initialising
+      - *d*: Copying the table data
+      - *f*: Finished copying data, awaiting final sync
+      - *s*: Final syncing
+      - *r*: Final sync complete, ready and running under normal operation
 
       * **On the Publisher:**
 
