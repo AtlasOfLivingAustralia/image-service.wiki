@@ -46,8 +46,9 @@ Before performing the upgrade we need to :
     ```
 
 2.  **Identify tables without a primary key:**
-    Find any tables missing a primary key with the following SQL query.
-    ```sql
+    Identify any tables missing a primary key with the following SQL query.
+
+```sql
 SELECT format('%I.%I', nspname, relname) AS tbl
 FROM pg_class AS c
     JOIN pg_namespace AS n ON c.relnamespace = n.oid
