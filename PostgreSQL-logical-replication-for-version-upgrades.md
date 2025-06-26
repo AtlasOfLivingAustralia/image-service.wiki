@@ -34,7 +34,7 @@ Before performing the upgrade we need to :
 1.  **Configure `postgresql.conf`:**
 
       * Set `wal_level` to `logical`. This is required to produce the logical write ahead log needed for a cross version migration.
-      * If you are replication across machines, ensure that PostgreSQL is listening on the necessary interfaces.  By default PostgreSQL only binds to the localhost interface, so add `listen = "*"` or `listen = "<ip addr>"
+      * If you are replication across machines, ensure that PostgreSQL is listening on the necessary interfaces.  By default PostgreSQL only binds to the localhost interface, so add `listen = "*"` or `listen = "<ip addr>"`
       * Unlikely required for ALA applications but `max_replication_slots` and `max_wal_senders` should be set to a value sufficient for your replication needs (the default value of 10 for each is a good starting point) if replication is being used for another purpose (backups, standby servers, etc).
       * A server restart is required for these changes to take effect. This is the **only restart** required on the source server and can be scheduled during a maintenance window before the main migration process begins.
 
