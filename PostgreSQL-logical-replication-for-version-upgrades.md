@@ -69,7 +69,7 @@ Before performing the upgrade we need to :
     ALTER TABLE some_bigger_table REPLICA IDENTITY USING INDEX unique_idx ;
     ```
 
-    If there is no uniqueu constraint and the table is small, use the full row for replica identity:
+    If there is no unique constraint and the table is small, use the full row for replica identity:
     
     ```sql
     ALTER TABLE some_table_with_no_updates_deletes REPLICA IDENTITY FULL ;
