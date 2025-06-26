@@ -83,6 +83,7 @@ Before performing the upgrade we need to :
     ```sql
     -- On the old PostgreSQL (publisher) server
     CREATE ROLE replication_user WITH REPLICATION LOGIN PASSWORD 'your_strong_password';
+    GRANT SELECT ON ALL TABLES IN SCHEMA public TO replication_user;
     ```
 
 4.  **Create the Publication:**
@@ -161,15 +162,21 @@ Before performing the upgrade we need to :
 Logical replication does **not** automatically replicate sequence values (eg for Hibernate's `hibernate_sequence`). You need to manually update the sequences on the new server before the final cutover.
 
 1.  **Get Current Sequence Values:**
-    On the publisher (PostgreSQL 11), get the current value of all sequences.
+    On the publisher (old PostgreSQL), get the current value of all sequences.
 
     ```sql
     -- On the PostgreSQL 11 server
-    SELECT sequence_name, last_value FROM information_schema.sequences;
+    SELECT sequence_name FROM information_schema.sequences;
+    ```
+
+    For each `sequence_name` in the above query find the current value for the sequence:
+
+    ```sql
+    SELECT last_value from <sequence_name>;
     ```
 
 2.  **Set Sequence Values on the Subscriber:**
-    On the subscriber (PostgreSQL 16), set the sequence values to a value slightly higher than what you retrieved from the publisher to avoid any potential conflicts during the cutover.
+    On the subscriber (new PostgreSQL), set the sequence values to a value slightly higher than what you retrieved from the publisher to avoid any potential conflicts during the cutover.
 
     ```sql
     -- On the PostgreSQL 16 server
