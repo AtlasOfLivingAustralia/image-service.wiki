@@ -63,18 +63,19 @@ Before performing the upgrade we need to :
 
     For any relations identified by this query, enable some sort of replica identity.
 
-    If the table already has a unique constraint, use that:
+    If the table already has a unique constraint, use that constraint as the replica identity:
 
     ```sql
     ALTER TABLE some_bigger_table REPLICA IDENTITY USING INDEX unique_idx ;
     ```
 
-   If the table is small, use the full row for replica identity:
+    If there is no uniqueu constraint and the table is small, use the full row for replica identity:
+    
     ```sql
     ALTER TABLE some_table_with_no_updates_deletes REPLICA IDENTITY FULL ;
     ```
 
-   If the table is large, then consider adding a primary key or unique constraint.  The default replica identity in PostgreSQL will automatically use a primary key, so a primary key should be preferred.
+    If the table is large, then consider adding a primary key or unique constraint.  The default replica identity in PostgreSQL will automatically use a primary key, so a primary key should be preferred.
 
 3.  **Create a Replication User:**
     Create a dedicated user with the `REPLICATION` privilege. This user will be used by the subscriber to connect to the publisher.
