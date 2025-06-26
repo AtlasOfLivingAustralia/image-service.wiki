@@ -139,7 +139,10 @@ Before performing the upgrade we need to :
       * **On the Subscriber:**
 
         ```sql
-        SELECT srsubstate FROM pg_subscription;
+        -- SELECT srsubstate FROM pg_subscription;
+        SELECT sr.srsubid,sr.srrelid,s.subname,ut.relname,sr.srsubstate
+        FROM pg_statio_user_tables ut, pg_subscription_rel sr, pg_subscription s
+        WHERE ut.relid = sr.srrelid and s.oid=sr.srsubid;
         -- 'i' = initialize, 'd' = data being copied, 's' = synchronized, 'r' = ready (normal replication)
 
         SELECT * FROM pg_stat_subscription;
